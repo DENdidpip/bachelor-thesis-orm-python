@@ -4,7 +4,8 @@
  * and open the template in the editor.
  */
 package entities;
-
+import jakarta.persistence.Table;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -18,6 +19,7 @@ import java.util.List;
  * @author igor
  */
 @Entity
+@Table(name = "KNIHA_P31")
 public class Kniha implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -26,6 +28,7 @@ public class Kniha implements Serializable {
     private Long id;
     private String nazov;
     @ElementCollection
+    @CollectionTable(name = "KNIHA_P31_AUTORI")
     private List<String> autori;
 
     public List<String> getAutori() {
